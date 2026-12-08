@@ -2,20 +2,18 @@
 
 **Établissement :** Efrei Paris (Semestre d'automne - Année 26/27 - S5)  
 **Langage :** C  
-**Équipe :** Carole, Jérôme, Lila, Rahma et Rayan  
-**Date limite de rendu :** Samedi 12 décembre à 23h59
-
----
+**Équipe :** Carole, Jérôme, Lila, Rahma, Rayan et Skander  
+**Date limite de rendu :** Samedi 12 décembre à 23h59  
 
 ## 📋 1. Présentation du Projet
 
 L'objectif de ce projet est de concevoir et implémenter un programme en langage **C** permettant de résoudre des **problèmes de transport équilibrés** ($\sum_{i=1}^{n} P_i = \sum_{j=1}^{m} C_j$) afin de minimiser le coût total d'acheminement de marchandises entre $n$ fournisseurs et $m$ clients :
 
-$$\min \sum_{i=1}^{n} \sum_{j=1}^{m} a_{i,j} \times b_{i,j}$$
+$$
+\min \sum_{i=1}^{n} \sum_{j=1}^{m} a_{i,j} \times b_{i,j}
+$$
 
 Le programme implémente deux heuristiques de proposition initiale (**Nord-Ouest** et **Balas-Hammer**) suivies de l'algorithme d'optimisation exacte par la **méthode du marche-pied avec potentiel** (incluant la gestion de la dégénérescence via la théorie des graphes).
-
----
 
 ## 🛠️ 2. Résumé Détaillé du Projet (Étape par Étape)
 
@@ -57,26 +55,22 @@ Le programme implémente deux heuristiques de proposition initiale (**Nord-Ouest
 * Dépôt de l'archive complète sur Moodle avant le **12 décembre à 23h59**.
 * Préparation du support de présentation (10 min strictes, **pseudo-code uniquement**, matrices et formules tapées) et entraînement aux questions individuelles (20 min).
 
----
-
-## 👥 3. Répartition Équitable du Travail (5 Participants)
+## 👥 3. Répartition Équitable du Travail (6 Participants)
 
 La répartition ci-dessous équilibre la charge technique (code C), la validation mathématique (graphes/algorithmes) et les livrables (traces, rapport de complexité, slides) afin que **chaque membre maîtrise l'intégralité du code pour l'oral**.
 
 | Participant | Rôle Principal | Tâches Techniques & Livrables Assignés |
 | :--- | :--- | :--- |
-| **Carole** *(Cheffe de projet & Architecture)* | **Structure, I/O, Affichage & Intégration** | • Mise en place du dépôt GitHub, de `transport.h` et de l'architecture globale (`main.c`).<br>• Codage de la lecture des fichiers (`lire_probleme`), allocation/libération mémoire.<br>• Développement des fonctions d'affichage alignées (condition critique du barème).<br>• Création et vérification des fichiers `prob1.txt` à `prob8.txt`.<br>• Coordination des merges et génération finale des 48 traces d'exécution. |
-| **Jérôme** | **Algorithmes Initiaux (Nord-Ouest & Balas-Hammer)** | • Implémentation du calcul du coût total (`calculer_cout_total`).<br>• Codage complet de l'algorithme **Nord-Ouest** (`nord_ouest`).<br>• Codage complet de **Balas-Hammer** (`balas_hammer`, calcul des pénalités, sélection de l'arête et affichages associés).<br>• Création et vérification des fichiers `prob9.txt` à `prob16.txt`.<br>• Rédaction des pseudo-codes des algorithmes initiaux pour les slides. |
-| **Lila** | **Théorie des Graphes (BFS, Cycles & Connexité)** | • Implémentation du parcours en largeur pour la **détection de cycles** (`detecter_cycle_bfs`) et affichage des cycles.<br>• Implémentation du test de **connexité** (`est_connexe_bfs`), affichage des sous-graphes et complétion de l'arbre (`rendre_connexe`).<br>• Création et vérification des fichiers `prob17.txt` à `prob24.txt`.<br>• Rédaction des pseudo-codes des parcours BFS pour la présentation orale. |
-| **Rahma** | **Marche-Pied, Potentiels & Optimisation** | • Implémentation du calcul des potentiels $u_i, v_j$ (`calculer_potentiels`).<br>• Codage de la recherche d'arête améliorante (`trouver_arete_ameliorante`).<br>• Implémentation de la **maximisation sur cycle** (`maximiser_sur_cycle`) et gestion des améliorations (boucle multi-cycles et cas $\delta = 0$).<br>• Assemblage de la boucle principale `marche_pied` et tests unitaires sur les 24 problèmes. |
-| **Rayan** | **Étude de Complexité & Rapport Scientifique** | • Codage du générateur de problèmes aléatoires carrés (`generer_probleme_aleatoire`).<br>• Implémentation du module de mesure des temps CPU (`lancer_etude_complexite`) et export CSV.<br>• Exécution des 100 tirages par taille $n$ et tracé des 6 nuages de points + ratio comparatif.<br>• Rédaction du **rapport d'analyse de complexité** (4 pages max) et synthèse des courbes pour l'oral. |
+| **Carole** | Architecture, I/O & Intégration | • Création des 24 fichiers `prob1.txt` à `prob24.txt` et gestion du dépôt GitHub.<br>• Implémentation de la lecture fichier, allocation/libération mémoire et `main.c`.<br>• Automatisation de la génération des 48 traces d'exécution et vérifications finales Moodle. |
+| **Jérôme** | Graphes & Détection de Cycles (BFS) | • Implémentation du parcours en largeur (`detecter_cycle_bfs`) et affichage des cycles.<br>• Implémentation de `maximiser_sur_cycle` (calcul de $\delta$, mise à jour et cas $\delta = 0$).<br>• Rédaction des pseudo-codes des fonctions de graphes pour les diapositives. |
+| **Lila** | Connexité & Dégénérescence | • Implémentation du test de connexité (`est_connexe_bfs`) et affichage des sous-graphes.<br>• Implémentation de `rendre_connexe` (ajout d'arêtes par coûts croissants).<br>• Réalisation des supports visuels (diapositives de soutenance, schémas et matrices). |
+| **Rahma** | Heuristique Balas-Hammer | • Implémentation complète de `balas_hammer`, `calculer_penalites` et `choisir_arete_balas`.<br>• Validation manuelle des résultats sur les problèmes de l'annexe (ex. problèmes dégénérés ou à coûts prohibitifs comme le 18).<br>• Rédaction du pseudo-code de Balas-Hammer pour l'oral. |
+| **Rayan** | Marche-Pied, Potentiels & Affichage | • Implémentation de `calculer_potentiels`, `trouver_arete_ameliorante` et de la boucle `marche_pied`.<br>• Développement des fonctions d'affichage aligné des matrices (`afficher_matrice_couts`, `afficher_proposition`, `afficher_tables_couts`). |
+| **Skander** | Nord-Ouest & Étude de Complexité | • Implémentation de `nord_ouest`, `calculer_cout_total` et du générateur aléatoire (`generer_probleme_aleatoire`).<br>• Exécution des benchmarks CPU (100 tirages par taille $n$), tracé des courbes (enveloppes supérieures, ratios) et rédaction du rapport de complexité (4 pages max). |
 
----
-
-## 📁 4. Arborescence du Dépôt
+## 📂 4. Arborescence du Dépôt
 
 ```text
-.
 ├── src/
 │   ├── main.c
 │   ├── transport.h
@@ -87,23 +81,9 @@ La répartition ci-dessous équilibre la charge technique (code C), la validatio
 ├── traces/
 │   ├── <Groupe>-<Equipe>-trace1-no.txt
 │   ├── <Groupe>-<Equipe>-trace1-bh.txt
-│   └── ... (48 fichiers au total)
+│   └── ... (48 fichiers de traces au total)
 ├── docs/
 │   ├── Rapport_Complexite.pdf
 │   └── Presentation_Orale.pdf
 └── README.md
-```
-
----
-
-## ⚙️ 5. Compilation et Exécution
-
-Depuis la racine du projet :
-
-```bash
-# Compilation avec les warnings activés et optimisation
-gcc -Wall -Wextra -O2 src/main.c src/transport.c -o solveur_transport
-
-# Exécution
-./solveur_transport
 ```
