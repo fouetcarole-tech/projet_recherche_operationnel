@@ -614,6 +614,7 @@ int traiter_connexite(ProblemeTransport* pb, Arete* aretes_ajoutees, bool affich
 // ----------------------------------------------------------------------------
 
 #define PEN_NA (-1)  // penalite d'une ligne/colonne deja saturee
+bool affichage_bh = true;  // interrupteur des affichages de Balas-Hammer
 
 // Quantite encore a livrer au fournisseur i / a recevoir par le client j
 static int provision_restante(const ProblemeTransport* pb, int i) {
@@ -683,12 +684,14 @@ void choisir_arete_balas(const ProblemeTransport* pb, const bool* ligne_dispo, c
     *best_j = -1;
     if (pmax == PEN_NA) return;
 
+     if (affichage_bh) {
     printf("Penalite maximale = %d : ", pmax);
     for (int i = 0; i < pb->n; i++)
         if (ligne_dispo[i] && pen_lignes[i] == pmax) printf("ligne P%d  ", i + 1);
     for (int j = 0; j < pb->m; j++)
         if (col_dispo[j] && pen_cols[j] == pmax) printf("colonne C%d  ", j + 1);
     printf("\n");
+     }
 
     int meilleure_capa = -1;
     for (int i = 0; i < pb->n; i++) {
@@ -772,19 +775,20 @@ void balas_hammer(ProblemeTransport* pb) {
     for (int j = 0; j < m; j++) col_dispo[j] = true;
 
     int nb_l = n, nb_c = m, etape = 0;
-    printf("\n=== Proposition initiale : Balas-Hammer ===\n");
+    if (affichage_bh) printf("\n=== Proposition initiale : Balas-Hammer ===\n");
     while (nb_l > 0 && nb_c > 0) {
         etape++;
         calculer_penalites(pb, ligne_dispo, col_dispo, pen_lignes, pen_cols);
+         if (affichage_bh) {
         printf("\n--- Etape %d ---\n", etape);
         afficher_etape_balas(pb, ligne_dispo, col_dispo, pen_lignes, pen_cols);
-
+         }
         int bi, bj;
         choisir_arete_balas(pb, ligne_dispo, col_dispo, pen_lignes, pen_cols, &bi, &bj);
         if (bi < 0) break;
 
         int q = capacite_case(pb, bi, bj);
-        printf("Arete choisie : (P%d, C%d), cout %d, quantite %d\n", bi + 1, bj + 1, pb->A[bi][bj], q);
+        if (affichage_bh) printf("Arete choisie : (P%d, C%d), cout %d, quantite %d\n", bi + 1, bj + 1, pb->A[bi][bj], q);
         pb->B[bi][bj] = q;
         pb->en_base[bi][bj] = true;
 
@@ -792,15 +796,17 @@ void balas_hammer(ProblemeTransport* pb) {
         // proposition sera degeneree et completee plus tard par rendre_connexe.
         if (provision_restante(pb, bi) == 0) {
             ligne_dispo[bi] = false; nb_l--;
-            printf("Ligne P%d saturee\n", bi + 1);
+            if (affichage_bh) printf("Ligne P%d saturee\n", bi + 1);
         }
         if (commande_restante(pb, bj) == 0) {
             col_dispo[bj] = false; nb_c--;
-            printf("Colonne C%d saturee\n", bj + 1);
+            if (affichage_bh) printf("Colonne C%d saturee\n", bj + 1);
         }
     }
+    if (affichage_bh) {
     printf("\nProposition initiale Balas-Hammer obtenue :\n");
     afficher_proposition(pb);
+    }
 
     free(ligne_dispo);
     free(col_dispo);
@@ -1068,76 +1074,146 @@ void marche_pied(ProblemeTransport* pb, bool afficher_details) {
 // PARTIE 6 : Skander - Nord-Ouest, cout total, generateur et complexite
 // ---------------------------------------------------------------------------
 
+
+// Probleme n x n aleatoire : couts dans [1, 100], P et C = sommes des lignes
+// et des colonnes d'une matrice temp aleatoire, donc equilibre.
+// calloc met directement B, en_base, u, v... a zero.
 ProblemeTransport* generer_probleme_aleatoire(int n) {
   ProblemeTransport* pb = malloc(sizeof(ProblemeTransport));
-  int* P =(int*) malloc(sizeof(int)*n);
-  int* C =(int*) malloc(sizeof(int)*n);
-  int* u =(int*) malloc(sizeof(int)*n);
-  int* v =(int*) malloc(sizeof(int)*n);
-  int** A =(int**) malloc(sizeof(int*)*n);
-  int** B =(int**) malloc(sizeof(int*)*n);
-  bool** en_base =(bool**) malloc(sizeof(bool*)*n);
-  int** couts_potentiels =(int**) malloc(sizeof(int*)*n);
-  int** couts_marginaux =(int**) malloc(sizeof(int*)*n);
-  int** temp =(int**) malloc(sizeof(int*)*n);
-  for(int i = 0; i < n; i ++){
-    A[i] = malloc(sizeof(int)*n);
-    B[i] = malloc(sizeof(int)*n);
-    en_base[i] = malloc(sizeof(bool)*n);
-    couts_potentiels[i] = malloc(sizeof(int)*n);
-    couts_marginaux[i] = malloc(sizeof(int)*n);
-    temp[i] = malloc(sizeof(int)*n);
-    P[i] = 0;
-    C[i] = 0;
+  pb->n = n;
+  pb->m = n;
+  pb->P = calloc(n, sizeof(int));
+  pb->C = calloc(n, sizeof(int));
+  pb->u = calloc(n, sizeof(int));
+  pb->v = calloc(n, sizeof(int));
+  pb->A = malloc(sizeof(int*) * n);
+  pb->B = malloc(sizeof(int*) * n);
+  pb->en_base = malloc(sizeof(bool*) * n);
+  pb->couts_potentiels = malloc(sizeof(int*) * n);
+  pb->couts_marginaux = malloc(sizeof(int*) * n);
+
+  for (int i = 0; i < n; i++) {
+    pb->A[i] = malloc(sizeof(int) * n);
+    pb->B[i] = calloc(n, sizeof(int));
+    pb->en_base[i] = calloc(n, sizeof(bool));
+    pb->couts_potentiels[i] = calloc(n, sizeof(int));
+    pb->couts_marginaux[i] = calloc(n, sizeof(int));
   }
 
-  pb->n =n;
-  pb->m = n;
-  pb->P =P;
-  pb->C = C;
-  pb->u = u;
-  pb->v = v;
-  pb->A = A;
-  pb->B = B;
-  pb->en_base = en_base;
-  pb->couts_potentiels = couts_potentiels;
-  pb->couts_marginaux = couts_marginaux;
-  for (int i = 0; i < n; i ++){
-    for(int j = 0; j < n; j++){
-      pb->A[i][j] = (rand() % 100) + 1;
-      temp[i][j] = (rand() % 100) + 1;
-      pb->P[i] += temp[i][j];
-      pb->C[i] += temp[i][j];
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      pb->A[i][j] = rand() % 100 + 1;
+      int temp = rand() % 100 + 1;
+      pb->P[i] += temp;
+      pb->C[j] += temp;
     }
   }
-  for (int i = 0; i < n; i++){
-    free(temp[i]);
-  }
-  free(temp);
   return pb;
 }
 
-
-// >>> Tu dois faire ça Skander : calculer_cout_total
-
-
+// Somme des A[i][j] * B[i][j] (long long car le total depasse vite un int)
 long long calculer_cout_total(const ProblemeTransport* pb) {
-    (void)pb;
-    printf("calculer_cout_total : non coder\n");
-    return 0;
+  long long total = 0;
+  for (int i = 0; i < pb->n; i++) {
+    for (int j = 0; j < pb->m; j++) {
+      total += (long long)pb->A[i][j] * pb->B[i][j];
+    }
+  }
+  return total;
 }
 
-
-// >>> Tu dois faire ça Skander aussi : nord_ouest
-
+// Coin Nord-Ouest : on part de (P1, C1) et on met le maximum possible.
+// Provision epuisee -> ligne suivante, commande satisfaite -> colonne suivante
+// (les deux a la fois : proposition degeneree, completee ensuite par Lila).
+// La proposition doit etre vide au depart.
 void nord_ouest(ProblemeTransport* pb) {
-    (void)pb;
-    printf("nord_ouest : non coder\n");
+  int i = 0, j = 0;
+  int reste_p = pb->P[0];
+  int reste_c = pb->C[0];
+
+  while (i < pb->n && j < pb->m) {
+    int q = (reste_p < reste_c) ? reste_p : reste_c;
+    pb->B[i][j] = q;
+    pb->en_base[i][j] = true;
+    reste_p -= q;
+    reste_c -= q;
+
+    if (reste_p == 0) {
+      i++;
+      if (i < pb->n) reste_p = pb->P[i];
+    }
+    if (reste_c == 0) {
+      j++;
+      if (j < pb->m) reste_c = pb->C[j];
+    }
+  }
 }
 
+// Temps CPU du programme en secondes (precis a la nanoseconde)
+static double temps_cpu(void) {
+  struct timespec ts;
+  clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &ts);
+  return ts.tv_sec + ts.tv_nsec * 1e-9;
+}
 
-// >>> Et ça aussi Skander : lancer_etude_complexite
+// Pour chaque tirage, sur le meme probleme : theta_NO, t_NO, theta_BH, t_BH.
+static void mesurer_taille(int n, int nb_tirages, FILE* csv) {
+  for (int k = 1; k <= nb_tirages; k++) {
+    ProblemeTransport* pb = generer_probleme_aleatoire(n);
 
+    double t0 = temps_cpu();
+    nord_ouest(pb);
+    double t1 = temps_cpu();
+    marche_pied(pb, false);
+    double t2 = temps_cpu();
+    balas_hammer(pb);   // remet lui-meme la proposition a zero
+    double t3 = temps_cpu();
+    marche_pied(pb, false);
+    double t4 = temps_cpu();
+
+    fprintf(csv, "%d,%d,%.9f,%.9f,%.9f,%.9f\n", n, k, t1 - t0, t3 - t2, t2 - t1, t4 - t3);
+    fflush(csv);
+    fprintf(stderr, "n = %d : tirage %d/%d\n", n, k, nb_tirages);
+    liberer_probleme(pb);
+  }
+}
+
+// Menu 3. Les resultats sont ajoutes a la fin de resultats.csv, on peut donc
+// lancer les tailles une par une sans perdre les precedentes.
 void lancer_etude_complexite(void) {
-    printf("lancer_etude_complexite : non coder\n");
+  int tailles[] = {10, 40, 100, 400, 1000, 4000, 10000};
+  int n_choisi, nb_tirages;
+
+  printf("Taille n (10, 40, 100, 400, 1000, 4000, 10000 ou 0 pour toutes) : ");
+  if (scanf(" %d", &n_choisi) != 1) return;
+  printf("Nombre de tirages : ");
+  if (scanf(" %d", &nb_tirages) != 1 || nb_tirages <= 0) return;
+
+  FILE* csv = fopen("resultats.csv", "a");
+  if (csv == NULL) {
+    printf("Impossible d'ouvrir resultats.csv\n");
+    return;
+  }
+  fseek(csv, 0, SEEK_END);
+  if (ftell(csv) == 0) {
+    fprintf(csv, "n,tirage,theta_NO,theta_BH,t_NO,t_BH\n");
+  }
+
+  // Pendant les mesures : on coupe les affichages de Balas-Hammer (interrupteur)
+  // et on envoie les petits affichages restants (cycles) dans /dev/null.
+  affichage_bh = false;
+  fflush(stdout);
+  freopen("/dev/null", "w", stdout);
+  if (n_choisi > 0) {
+    mesurer_taille(n_choisi, nb_tirages, csv);
+  } else {
+    for (int s = 0; s < 7; s++) {
+      mesurer_taille(tailles[s], nb_tirages, csv);
+    }
+  }
+  freopen("/dev/tty", "w", stdout);
+  affichage_bh = true;
+
+  fclose(csv);
+  printf("Resultats ajoutes dans resultats.csv\n");
 }

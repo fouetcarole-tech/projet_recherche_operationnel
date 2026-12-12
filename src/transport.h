@@ -64,6 +64,7 @@ int traiter_connexite(ProblemeTransport* pb, Arete* aretes_ajoutees, bool affich
 
 // PARTIE 4 : Rahma - Heuristique de Balas-Hammer
 
+extern bool affichage_bh;   // interrupteur : false = Balas-Hammer n'affiche rien
 void balas_hammer(ProblemeTransport* pb);
 void calculer_penalites(const ProblemeTransport* pb, const bool* ligne_dispo, const bool* col_dispo, int* pen_lignes, int* pen_cols);
 void choisir_arete_balas(const ProblemeTransport* pb, const bool* ligne_dispo, const bool* col_dispo, const int* pen_lignes, const int* pen_cols, int* best_i, int* best_j);
