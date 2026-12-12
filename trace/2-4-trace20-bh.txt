@@ -1,0 +1,279 @@
+=== PROBLEME 20 - BALAS-HAMMER ===
+Matrice des couts :
+    |    C1|    C2|    C3|    C4|  Prov|
+----+------+------+------+------+------+
+P1  |    42|    45|    22|    40|   100|
+P2  |    23|    37|    34|    51|    50|
+P3  |    12|    10|    10|    16|   150|
+P4  |    41|    41|    60|    30|   200|
+P5  |    28|    21|    47|    32|    50|
+P6  |    20|    17|    33|    19|   150|
+----+------+------+------+------+------+
+Cmd |   150|   200|   200|   150|
+
+=== Proposition initiale : Balas-Hammer ===
+
+--- Etape 1 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |    42|    45|    22|    40|   100|    18|
+P2  |    23|    37|    34|    51|    50|    11|
+P3  |    12|    10|    10|    16|   150|     0|
+P4  |    41|    41|    60|    30|   200|    11|
+P5  |    28|    21|    47|    32|    50|     7|
+P6  |    20|    17|    33|    19|   150|     2|
+----+------+------+------+------+------+------+
+Cmd |   150|   200|   200|   150|
+Pen |     8|     7|    12|     3|
+Penalite maximale = 18 : ligne P1  
+Arete choisie : (P1, C3), cout 22, quantite 100
+Ligne P1 saturee
+
+--- Etape 2 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |    23|    37|    34|    51|    50|    11|
+P3  |    12|    10|    10|    16|   150|     0|
+P4  |    41|    41|    60|    30|   200|    11|
+P5  |    28|    21|    47|    32|    50|     7|
+P6  |    20|    17|    33|    19|   150|     2|
+----+------+------+------+------+------+------+
+Cmd |   150|   200|   100|   150|
+Pen |     8|     7|    23|     3|
+Penalite maximale = 23 : colonne C3  
+Arete choisie : (P3, C3), cout 10, quantite 100
+Colonne C3 saturee
+
+--- Etape 3 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |    23|    37|     x|    51|    50|    14|
+P3  |    12|    10|     x|    16|    50|     2|
+P4  |    41|    41|     x|    30|   200|    11|
+P5  |    28|    21|     x|    32|    50|     7|
+P6  |    20|    17|     x|    19|   150|     2|
+----+------+------+------+------+------+------+
+Cmd |   150|   200|     0|   150|
+Pen |     8|     7|     -|     3|
+Penalite maximale = 14 : ligne P2  
+Arete choisie : (P2, C1), cout 23, quantite 50
+Ligne P2 saturee
+
+--- Etape 4 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |    12|    10|     x|    16|    50|     2|
+P4  |    41|    41|     x|    30|   200|    11|
+P5  |    28|    21|     x|    32|    50|     7|
+P6  |    20|    17|     x|    19|   150|     2|
+----+------+------+------+------+------+------+
+Cmd |   100|   200|     0|   150|
+Pen |     8|     7|     -|     3|
+Penalite maximale = 11 : ligne P4  
+Arete choisie : (P4, C4), cout 30, quantite 150
+Colonne C4 saturee
+
+--- Etape 5 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |    12|    10|     x|     x|    50|     2|
+P4  |    41|    41|     x|     x|    50|     0|
+P5  |    28|    21|     x|     x|    50|     7|
+P6  |    20|    17|     x|     x|   150|     3|
+----+------+------+------+------+------+------+
+Cmd |   100|   200|     0|     0|
+Pen |     8|     7|     -|     -|
+Penalite maximale = 8 : colonne C1  
+Arete choisie : (P3, C1), cout 12, quantite 50
+Ligne P3 saturee
+
+--- Etape 6 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |     x|     x|     x|     x|     0|     -|
+P4  |    41|    41|     x|     x|    50|     0|
+P5  |    28|    21|     x|     x|    50|     7|
+P6  |    20|    17|     x|     x|   150|     3|
+----+------+------+------+------+------+------+
+Cmd |    50|   200|     0|     0|
+Pen |     8|     4|     -|     -|
+Penalite maximale = 8 : colonne C1  
+Arete choisie : (P6, C1), cout 20, quantite 50
+Colonne C1 saturee
+
+--- Etape 7 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |     x|     x|     x|     x|     0|     -|
+P4  |     x|    41|     x|     x|    50|    41|
+P5  |     x|    21|     x|     x|    50|    21|
+P6  |     x|    17|     x|     x|   100|    17|
+----+------+------+------+------+------+------+
+Cmd |     0|   200|     0|     0|
+Pen |     -|     4|     -|     -|
+Penalite maximale = 41 : ligne P4  
+Arete choisie : (P4, C2), cout 41, quantite 50
+Ligne P4 saturee
+
+--- Etape 8 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |     x|     x|     x|     x|     0|     -|
+P4  |     x|     x|     x|     x|     0|     -|
+P5  |     x|    21|     x|     x|    50|    21|
+P6  |     x|    17|     x|     x|   100|    17|
+----+------+------+------+------+------+------+
+Cmd |     0|   150|     0|     0|
+Pen |     -|     4|     -|     -|
+Penalite maximale = 21 : ligne P5  
+Arete choisie : (P5, C2), cout 21, quantite 50
+Ligne P5 saturee
+
+--- Etape 9 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     x|     x|     0|     -|
+P3  |     x|     x|     x|     x|     0|     -|
+P4  |     x|     x|     x|     x|     0|     -|
+P5  |     x|     x|     x|     x|     0|     -|
+P6  |     x|    17|     x|     x|   100|    17|
+----+------+------+------+------+------+------+
+Cmd |     0|   100|     0|     0|
+Pen |     -|    17|     -|     -|
+Penalite maximale = 17 : ligne P6  colonne C2  
+Arete choisie : (P6, C2), cout 17, quantite 100
+Ligne P6 saturee
+Colonne C2 saturee
+
+Proposition initiale Balas-Hammer obtenue :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|   100|     0|
+P2  |    50|     0|     0|     0|
+P3  |    50|     0|   100|     0|
+P4  |     0|    50|     0|   150|
+P5  |     0|    50|     0|     0|
+P6  |    50|   100|     0|     0|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|   100|     0|
+P2  |    50|     0|     0|     0|
+P3  |    50|     0|   100|     0|
+P4  |     0|    50|     0|   150|
+P5  |     0|    50|     0|     0|
+P6  |    50|   100|     0|     0|
+Cout total : 15250
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-1 u3=-12 u4=20 u5=0 u6=-4 
+Clients (v)      : v1=24 v2=21 v3=22 v4=10 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    24|    21|    22|    10|
+P2  |    23|    20|    21|     9|
+P3  |    12|     9|    10|    -2|
+P4  |    44|    41|    42|    30|
+P5  |    24|    21|    22|    10|
+P6  |    20|    17|    18|     6|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    18|    24|     0|    30|
+P2  |     0|    17|    13|    42|
+P3  |     0|     1|     0|    18|
+P4  |    -3|     0|    18|     0|
+P5  |     4|     0|    25|    22|
+P6  |     0|     0|    15|    13|
+Arete ajoutee : (P4, C1), cout marginal -3
+
+Iteration 2
+Cycle detecte : C1 -> P6 -> C2 -> P4 -> C1
+Conditions sur les cases du cycle :
+  (P6, C1) [-delta] : 50 - delta >= 0  =>  delta <= 50
+  (P6, C2) [+delta] : 100 + delta >= 0
+  (P4, C2) [-delta] : 50 - delta >= 0  =>  delta <= 50
+  (P4, C1) [+delta] : 0 + delta >= 0
+Delta = 50
+Arete supprimee : (P6, C1)
+Arete supprimee : (P4, C2)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|   100|     0|
+P2  |    50|     0|     0|     0|
+P3  |    50|     0|   100|     0|
+P4  |    50|     0|     0|   150|
+P5  |     0|    50|     0|     0|
+P6  |     0|   150|     0|     0|
+Cout total : 15100
+Proposition degeneree : oui (8 aretes, 9 attendues)
+Test de connexite : la proposition n'est pas connexe (2 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, P2, P3, P4, C1, C3, C4}  aretes {(P1,C3), (P2,C1), (P3,C1), (P3,C3), (P4,C1), (P4,C4)}
+  Sous-graphe 2 : sommets {P5, P6, C2}  aretes {(P5,C2), (P6,C2)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P3,C2) cout = 10
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|   100|     0|
+P2  |    50|     0|     0|     0|
+P3  |    50|    0*|   100|     0|
+P4  |    50|     0|     0|   150|
+P5  |     0|    50|     0|     0|
+P6  |     0|   150|     0|     0|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-1 u3=-12 u4=17 u5=-1 u6=-5 
+Clients (v)      : v1=24 v2=22 v3=22 v4=13 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    24|    22|    22|    13|
+P2  |    23|    21|    21|    12|
+P3  |    12|    10|    10|     1|
+P4  |    41|    39|    39|    30|
+P5  |    23|    21|    21|    12|
+P6  |    19|    17|    17|     8|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    18|    23|     0|    27|
+P2  |     0|    16|    13|    39|
+P3  |     0|     0|     0|    15|
+P4  |     0|     2|    21|     0|
+P5  |     5|     0|    26|    20|
+P6  |     1|     0|    16|    11|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|   100|     0|
+P2  |    50|     0|     0|     0|
+P3  |    50|    0*|   100|     0|
+P4  |    50|     0|     0|   150|
+P5  |     0|    50|     0|     0|
+P6  |     0|   150|     0|     0|
+Cout total optimal : 15100

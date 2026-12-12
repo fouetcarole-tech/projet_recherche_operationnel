@@ -1,0 +1,86 @@
+=== PROBLEME 2 - BALAS-HAMMER ===
+Matrice des couts :
+    |    C1|    C2|  Prov|
+----+------+------+------+
+P1  |    10|    20|   100|
+P2  |    30|    10|   100|
+----+------+------+------+
+Cmd |   100|   100|
+
+=== Proposition initiale : Balas-Hammer ===
+
+--- Etape 1 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |    10|    20|   100|    10|
+P2  |    30|    10|   100|    20|
+----+------+------+------+------+
+Cmd |   100|   100|
+Pen |    20|    10|
+Penalite maximale = 20 : ligne P2  colonne C1  
+Arete choisie : (P2, C2), cout 10, quantite 100
+Ligne P2 saturee
+Colonne C2 saturee
+
+--- Etape 2 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |    10|     x|   100|    10|
+P2  |     x|     x|     0|     -|
+----+------+------+------+------+
+Cmd |   100|     0|
+Pen |    10|     -|
+Penalite maximale = 10 : ligne P1  colonne C1  
+Arete choisie : (P1, C1), cout 10, quantite 100
+Ligne P1 saturee
+Colonne C1 saturee
+
+Proposition initiale Balas-Hammer obtenue :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |   100|     0|
+P2  |     0|   100|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |   100|     0|
+P2  |     0|   100|
+Cout total : 2000
+Proposition degeneree : oui (2 aretes, 3 attendues)
+Test de connexite : la proposition n'est pas connexe (2 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, C1}  aretes {(P1,C1)}
+  Sous-graphe 2 : sommets {P2, C2}  aretes {(P2,C2)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P1,C2) cout = 20
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |   100|    0*|
+P2  |     0|   100|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-10 
+Clients (v)      : v1=10 v2=20 
+Table des couts potentiels :
+    |    C1|    C2|
+----+------+------+
+P1  |    10|    20|
+P2  |     0|    10|
+
+Table des couts marginaux :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|     0|
+P2  |    30|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |   100|    0*|
+P2  |     0|   100|
+Cout total optimal : 2000

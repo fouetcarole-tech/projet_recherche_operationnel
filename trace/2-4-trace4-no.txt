@@ -1,0 +1,74 @@
+=== PROBLEME 4 - NORD-OUEST ===
+Matrice des couts :
+    |    C1|    C2|  Prov|
+----+------+------+------+
+P1  |    30|     1|   600|
+P2  |     1|    30|   500|
+----+------+------+------+
+Cmd |   100|  1000|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |   100|   500|
+P2  |     0|   500|
+Cout total : 18500
+Proposition degeneree : non (3 aretes, 3 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=29 
+Clients (v)      : v1=30 v2=1 
+Table des couts potentiels :
+    |    C1|    C2|
+----+------+------+
+P1  |    30|     1|
+P2  |    59|    30|
+
+Table des couts marginaux :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|     0|
+P2  |   -58|     0|
+Arete ajoutee : (P2, C1), cout marginal -58
+
+Iteration 2
+Cycle detecte : P1 -> C2 -> P2 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C2) [+delta] : 500 + delta >= 0
+  (P2, C2) [-delta] : 500 - delta >= 0  =>  delta <= 500
+  (P2, C1) [+delta] : 0 + delta >= 0
+  (P1, C1) [-delta] : 100 - delta >= 0  =>  delta <= 100
+Delta = 100
+Arete supprimee : (P1, C1)
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   600|
+P2  |   100|   400|
+Cout total : 12700
+Proposition degeneree : non (3 aretes, 3 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=29 
+Clients (v)      : v1=-28 v2=1 
+Table des couts potentiels :
+    |    C1|    C2|
+----+------+------+
+P1  |   -28|     1|
+P2  |     1|    30|
+
+Table des couts marginaux :
+    |    C1|    C2|
+----+------+------+
+P1  |    58|     0|
+P2  |     0|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   600|
+P2  |   100|   400|
+Cout total optimal : 12700

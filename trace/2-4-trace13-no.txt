@@ -1,0 +1,74 @@
+=== PROBLEME 13 - NORD-OUEST ===
+Matrice des couts :
+    |    C1|    C2|    C3|  Prov|
+----+------+------+------+------+
+P1  |    12|     9|    15|   150|
+P2  |     7|    14|     6|   150|
+----+------+------+------+------+
+Cmd |   100|   120|    80|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |   100|    50|     0|
+P2  |     0|    70|    80|
+Cout total : 3110
+Proposition degeneree : non (4 aretes, 4 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=5 
+Clients (v)      : v1=12 v2=9 v3=1 
+Table des couts potentiels :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |    12|     9|     1|
+P2  |    17|    14|     6|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |     0|     0|    14|
+P2  |   -10|     0|     0|
+Arete ajoutee : (P2, C1), cout marginal -10
+
+Iteration 2
+Cycle detecte : P1 -> C2 -> P2 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C2) [+delta] : 50 + delta >= 0
+  (P2, C2) [-delta] : 70 - delta >= 0  =>  delta <= 70
+  (P2, C1) [+delta] : 0 + delta >= 0
+  (P1, C1) [-delta] : 100 - delta >= 0  =>  delta <= 100
+Delta = 70
+Arete supprimee : (P2, C2)
+Proposition de transport :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |    30|   120|     0|
+P2  |    70|     0|    80|
+Cout total : 2410
+Proposition degeneree : non (4 aretes, 4 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-5 
+Clients (v)      : v1=12 v2=9 v3=11 
+Table des couts potentiels :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |    12|     9|    11|
+P2  |     7|     4|     6|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |     0|     0|     4|
+P2  |     0|    10|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|
+----+------+------+------+
+P1  |    30|   120|     0|
+P2  |    70|     0|    80|
+Cout total optimal : 2410

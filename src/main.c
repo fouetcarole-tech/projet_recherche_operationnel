@@ -1,3 +1,4 @@
+
 // PARTIE 1 : Carole - Interface console et generation automatique des traces
 
 #include <stdio.h>
@@ -7,6 +8,9 @@
 #include <limits.h>
 #include <time.h>
 #include "transport.h"
+
+// Groupe et equipe : sert a nommer les traces (ex : 2-4-trace5-no.txt)
+#define GROUPE_EQUIPE "2-4"
 
 int main(void){
   srand(time(NULL));
@@ -32,7 +36,7 @@ int main(void){
       printf("Rentrer le numero du probleme (1 a 24) :");
       scanf(" %d",&numeroProbleme);
       char chemin[100];
-      snprintf(chemin,sizeof(chemin),"../probleme/probl_me_%d.txt",numeroProbleme);
+      snprintf(chemin,sizeof(chemin),"../probleme/probleme_%d.txt",numeroProbleme);
       ProblemeTransport* pb = lire_probleme(chemin);
       if (pb == NULL) {
         continue;
@@ -61,11 +65,11 @@ int main(void){
       for (int k = 1; k <= 24; k++) {
         char chemin_prob[100];
         char chemin_trace[100];
-        snprintf(chemin_prob, sizeof(chemin_prob), "../probleme/probl_me_%d.txt", k);
+        snprintf(chemin_prob, sizeof(chemin_prob), "../probleme/probleme_%d.txt", k);
 
         // 1. Trace Nord-Ouest 
 
-        snprintf(chemin_trace, sizeof(chemin_trace), "../trace/2-4-trace%d-no.txt", k);
+        snprintf(chemin_trace, sizeof(chemin_trace), "../trace/%s-trace%d-no.txt", GROUPE_EQUIPE, k);
         if (freopen(chemin_trace, "w", stdout) != NULL) {
           ProblemeTransport* pb = lire_probleme(chemin_prob);
           if (pb != NULL) {
@@ -81,7 +85,7 @@ int main(void){
         }
 
         // --- 2. Trace Balas-Hammer ---
-        snprintf(chemin_trace, sizeof(chemin_trace), "../trace/2-4-trace%d-bh.txt", k);
+        snprintf(chemin_trace, sizeof(chemin_trace), "../trace/%s-trace%d-bh.txt", GROUPE_EQUIPE, k);
         if (freopen(chemin_trace, "w", stdout) != NULL) {
           ProblemeTransport* pb = lire_probleme(chemin_prob);
           if (pb != NULL) {

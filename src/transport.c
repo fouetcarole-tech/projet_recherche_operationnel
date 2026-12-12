@@ -1037,24 +1037,30 @@ void marche_pied(ProblemeTransport* pb, bool afficher_details) {
             printf("\nIteration %d\n", iteration);
         }
 
-        // 1. on casse les cycles (Jerome)
+        // 1. on casse les cycles, dont celui forme par l'arete ajoutee (Jerome)
         while (detecter_cycle_bfs(pb, cycle, &taille)) {
             maximiser_sur_cycle(pb, cycle, taille);
         }
 
-        // 2. on rend la base connexe si besoin (Lila)
-        traiter_connexite(pb, NULL, afficher_details);
-
-        // 3. potentiels et couts marginaux
-        calculer_potentiels(pb);
+        // 2. proposition, cout total et test de degenerescence
         if (afficher_details) {
             afficher_proposition(pb);
             printf("Cout total : %lld\n", calculer_cout_total(pb));
+            printf("Proposition degeneree : %s (%d aretes, %d attendues)\n",
+                   est_degeneree(pb) ? "oui" : "non", compter_aretes_base(pb), pb->n + pb->m - 1);
+        }
+
+        // 3. on rend la base connexe si besoin (Lila)
+        traiter_connexite(pb, NULL, afficher_details);
+
+        // 4. potentiels et couts marginaux
+        calculer_potentiels(pb);
+        if (afficher_details) {
             afficher_potentiels(pb);
             afficher_tables_couts(pb);
         }
 
-        // 4. arete ameliorante ou fin
+        // 5. arete ameliorante ou fin
         if (!trouver_arete_ameliorante(pb, &bi, &bj)) {
             if (afficher_details) {
                 printf("Aucun cout marginal negatif : solution optimale\n");
@@ -1228,3 +1234,4 @@ void lancer_etude_complexite(void) {
   fclose(csv);
   printf("Resultats ajoutes dans resultats.csv\n");
 }
+

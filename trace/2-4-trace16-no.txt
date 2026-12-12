@@ -1,0 +1,171 @@
+=== PROBLEME 16 - NORD-OUEST ===
+Matrice des couts :
+    |    C1|    C2|    C3|    C4|  Prov|
+----+------+------+------+------+------+
+P1  |    37|    38|    52|    31|   100|
+P2  |    49|    14|    36|    27|   100|
+P3  |    10|    41|    33|    11|   100|
+P4  |    25|    54|    13|    53|   100|
+----+------+------+------+------+------+
+Cmd |   100|   100|   100|   100|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |   100|     0|     0|     0|
+P2  |     0|   100|     0|     0|
+P3  |     0|     0|   100|     0|
+P4  |     0|     0|     0|   100|
+Cout total : 13700
+Proposition degeneree : oui (4 aretes, 7 attendues)
+Test de connexite : la proposition n'est pas connexe (4 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, C1}  aretes {(P1,C1)}
+  Sous-graphe 2 : sommets {P2, C2}  aretes {(P2,C2)}
+  Sous-graphe 3 : sommets {P3, C3}  aretes {(P3,C3)}
+  Sous-graphe 4 : sommets {P4, C4}  aretes {(P4,C4)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P3,C1) cout = 10
+  (P3,C4) cout = 11
+  (P2,C4) cout = 27
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |   100|     0|     0|     0|
+P2  |     0|   100|     0|    0*|
+P3  |    0*|     0|   100|    0*|
+P4  |     0|     0|     0|   100|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-11 u3=-27 u4=15 
+Clients (v)      : v1=37 v2=25 v3=60 v4=38 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    37|    25|    60|    38|
+P2  |    26|    14|    49|    27|
+P3  |    10|    -2|    33|    11|
+P4  |    52|    40|    75|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|    13|    -8|    -7|
+P2  |    23|     0|   -13|     0|
+P3  |     0|    43|     0|     0|
+P4  |   -27|    14|   -62|     0|
+Arete ajoutee : (P4, C3), cout marginal -62
+
+Iteration 2
+Cycle detecte : P3 -> C4 -> P4 -> C3 -> P3
+Conditions sur les cases du cycle :
+  (P3, C4) [+delta] : 0 + delta >= 0
+  (P4, C4) [-delta] : 100 - delta >= 0  =>  delta <= 100
+  (P4, C3) [+delta] : 0 + delta >= 0
+  (P3, C3) [-delta] : 100 - delta >= 0  =>  delta <= 100
+Delta = 100
+Arete supprimee : (P4, C4)
+Arete supprimee : (P3, C3)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |   100|     0|     0|     0|
+P2  |     0|   100|     0|    0*|
+P3  |    0*|     0|     0|   100|
+P4  |     0|     0|   100|     0|
+Cout total : 7500
+Proposition degeneree : oui (6 aretes, 7 attendues)
+Test de connexite : la proposition n'est pas connexe (2 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, P2, P3, C1, C2, C4}  aretes {(P1,C1), (P2,C2), (P2,C4), (P3,C1), (P3,C4)}
+  Sous-graphe 2 : sommets {P4, C3}  aretes {(P4,C3)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P4,C1) cout = 25
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |   100|     0|     0|     0|
+P2  |     0|   100|     0|    0*|
+P3  |    0*|     0|     0|   100|
+P4  |    0*|     0|   100|     0|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-11 u3=-27 u4=-12 
+Clients (v)      : v1=37 v2=25 v3=25 v4=38 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    37|    25|    25|    38|
+P2  |    26|    14|    14|    27|
+P3  |    10|    -2|    -2|    11|
+P4  |    25|    13|    13|    26|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|    13|    27|    -7|
+P2  |    23|     0|    22|     0|
+P3  |     0|    43|    35|     0|
+P4  |     0|    41|     0|    27|
+Arete ajoutee : (P1, C4), cout marginal -7
+
+Iteration 3
+Cycle detecte : P1 -> C4 -> P3 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C4) [+delta] : 0 + delta >= 0
+  (P3, C4) [-delta] : 100 - delta >= 0  =>  delta <= 100
+  (P3, C1) [+delta] : 0 + delta >= 0
+  (P1, C1) [-delta] : 100 - delta >= 0  =>  delta <= 100
+Delta = 100
+Arete supprimee : (P3, C4)
+Arete supprimee : (P1, C1)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|     0|   100|
+P2  |     0|   100|     0|    0*|
+P3  |   100|     0|     0|     0|
+P4  |    0*|     0|   100|     0|
+Cout total : 6800
+Proposition degeneree : oui (6 aretes, 7 attendues)
+Test de connexite : la proposition n'est pas connexe (2 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, P2, C2, C4}  aretes {(P1,C4), (P2,C2), (P2,C4)}
+  Sous-graphe 2 : sommets {P3, P4, C1, C3}  aretes {(P3,C1), (P4,C1), (P4,C3)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P3,C4) cout = 11
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|     0|   100|
+P2  |     0|   100|     0|    0*|
+P3  |   100|     0|     0|    0*|
+P4  |    0*|     0|   100|     0|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-4 u3=-20 u4=-5 
+Clients (v)      : v1=30 v2=18 v3=18 v4=31 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    30|    18|    18|    31|
+P2  |    26|    14|    14|    27|
+P3  |    10|    -2|    -2|    11|
+P4  |    25|    13|    13|    26|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     7|    20|    34|     0|
+P2  |    23|     0|    22|     0|
+P3  |     0|    43|    35|     0|
+P4  |     0|    41|     0|    27|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|     0|   100|
+P2  |     0|   100|     0|    0*|
+P3  |   100|     0|     0|    0*|
+P4  |    0*|     0|   100|     0|
+Cout total optimal : 6800

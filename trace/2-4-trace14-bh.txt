@@ -1,0 +1,135 @@
+=== PROBLEME 14 - BALAS-HAMMER ===
+Matrice des couts :
+    |    C1|    C2|    C3|    C4|  Prov|
+----+------+------+------+------+------+
+P1  |     8|    13|    10|     0|   120|
+P2  |    12|     7|     9|     0|    80|
+P3  |    11|    10|    14|     0|   100|
+----+------+------+------+------+------+
+Cmd |    90|    70|    60|    80|
+
+=== Proposition initiale : Balas-Hammer ===
+
+--- Etape 1 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     8|    13|    10|     0|   120|     8|
+P2  |    12|     7|     9|     0|    80|     7|
+P3  |    11|    10|    14|     0|   100|    10|
+----+------+------+------+------+------+------+
+Cmd |    90|    70|    60|    80|
+Pen |     3|     3|     1|     0|
+Penalite maximale = 10 : ligne P3  
+Arete choisie : (P3, C4), cout 0, quantite 80
+Colonne C4 saturee
+
+--- Etape 2 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     8|    13|    10|     x|   120|     2|
+P2  |    12|     7|     9|     x|    80|     2|
+P3  |    11|    10|    14|     x|    20|     1|
+----+------+------+------+------+------+------+
+Cmd |    90|    70|    60|     0|
+Pen |     3|     3|     1|     -|
+Penalite maximale = 3 : colonne C1  colonne C2  
+Arete choisie : (P1, C1), cout 8, quantite 90
+Colonne C1 saturee
+
+--- Etape 3 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|    13|    10|     x|    30|     3|
+P2  |     x|     7|     9|     x|    80|     2|
+P3  |     x|    10|    14|     x|    20|     4|
+----+------+------+------+------+------+------+
+Cmd |     0|    70|    60|     0|
+Pen |     -|     3|     1|     -|
+Penalite maximale = 4 : ligne P3  
+Arete choisie : (P3, C2), cout 10, quantite 20
+Ligne P3 saturee
+
+--- Etape 4 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|    13|    10|     x|    30|     3|
+P2  |     x|     7|     9|     x|    80|     2|
+P3  |     x|     x|     x|     x|     0|     -|
+----+------+------+------+------+------+------+
+Cmd |     0|    50|    60|     0|
+Pen |     -|     6|     1|     -|
+Penalite maximale = 6 : colonne C2  
+Arete choisie : (P2, C2), cout 7, quantite 50
+Colonne C2 saturee
+
+--- Etape 5 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|    10|     x|    30|    10|
+P2  |     x|     x|     9|     x|    30|     9|
+P3  |     x|     x|     x|     x|     0|     -|
+----+------+------+------+------+------+------+
+Cmd |     0|     0|    60|     0|
+Pen |     -|     -|     1|     -|
+Penalite maximale = 10 : ligne P1  
+Arete choisie : (P1, C3), cout 10, quantite 30
+Ligne P1 saturee
+
+--- Etape 6 ---
+    |    C1|    C2|    C3|    C4|  Prov|   Pen|
+----+------+------+------+------+------+------+
+P1  |     x|     x|     x|     x|     0|     -|
+P2  |     x|     x|     9|     x|    30|     9|
+P3  |     x|     x|     x|     x|     0|     -|
+----+------+------+------+------+------+------+
+Cmd |     0|     0|    30|     0|
+Pen |     -|     -|     9|     -|
+Penalite maximale = 9 : ligne P2  colonne C3  
+Arete choisie : (P2, C3), cout 9, quantite 30
+Ligne P2 saturee
+Colonne C3 saturee
+
+Proposition initiale Balas-Hammer obtenue :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    50|    30|     0|
+P3  |     0|    20|     0|    80|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    50|    30|     0|
+P3  |     0|    20|     0|    80|
+Cout total : 1840
+Proposition degeneree : non (6 aretes, 6 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-1 u3=2 
+Clients (v)      : v1=8 v2=8 v3=10 v4=-2 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     8|     8|    10|    -2|
+P2  |     7|     7|     9|    -3|
+P3  |    10|    10|    12|     0|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     5|     0|     2|
+P2  |     5|     0|     0|     3|
+P3  |     1|     0|     2|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    50|    30|     0|
+P3  |     0|    20|     0|    80|
+Cout total optimal : 1840

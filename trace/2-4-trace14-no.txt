@@ -1,0 +1,118 @@
+=== PROBLEME 14 - NORD-OUEST ===
+Matrice des couts :
+    |    C1|    C2|    C3|    C4|  Prov|
+----+------+------+------+------+------+
+P1  |     8|    13|    10|     0|   120|
+P2  |    12|     7|     9|     0|    80|
+P3  |    11|    10|    14|     0|   100|
+----+------+------+------+------+------+
+Cmd |    90|    70|    60|    80|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|    30|     0|     0|
+P2  |     0|    40|    40|     0|
+P3  |     0|     0|    20|    80|
+Cout total : 2030
+Proposition degeneree : non (6 aretes, 6 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-6 u3=-1 
+Clients (v)      : v1=8 v2=13 v3=15 v4=1 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     8|    13|    15|     1|
+P2  |     2|     7|     9|    -5|
+P3  |     7|    12|    14|     0|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     0|    -5|    -1|
+P2  |    10|     0|     0|     5|
+P3  |     4|    -2|     0|     0|
+Arete ajoutee : (P1, C3), cout marginal -5
+
+Iteration 2
+Cycle detecte : P1 -> C3 -> P2 -> C2 -> P1
+Conditions sur les cases du cycle :
+  (P1, C3) [+delta] : 0 + delta >= 0
+  (P2, C3) [-delta] : 40 - delta >= 0  =>  delta <= 40
+  (P2, C2) [+delta] : 40 + delta >= 0
+  (P1, C2) [-delta] : 30 - delta >= 0  =>  delta <= 30
+Delta = 30
+Arete supprimee : (P1, C2)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    70|    10|     0|
+P3  |     0|     0|    20|    80|
+Cout total : 1880
+Proposition degeneree : non (6 aretes, 6 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-1 u3=4 
+Clients (v)      : v1=8 v2=8 v3=10 v4=-4 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     8|     8|    10|    -4|
+P2  |     7|     7|     9|    -5|
+P3  |    12|    12|    14|     0|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     5|     0|     4|
+P2  |     5|     0|     0|     5|
+P3  |    -1|    -2|     0|     0|
+Arete ajoutee : (P3, C2), cout marginal -2
+
+Iteration 3
+Cycle detecte : C3 -> P3 -> C2 -> P2 -> C3
+Conditions sur les cases du cycle :
+  (P3, C3) [-delta] : 20 - delta >= 0  =>  delta <= 20
+  (P3, C2) [+delta] : 0 + delta >= 0
+  (P2, C2) [-delta] : 70 - delta >= 0  =>  delta <= 70
+  (P2, C3) [+delta] : 10 + delta >= 0
+Delta = 20
+Arete supprimee : (P3, C3)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    50|    30|     0|
+P3  |     0|    20|     0|    80|
+Cout total : 1840
+Proposition degeneree : non (6 aretes, 6 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-1 u3=2 
+Clients (v)      : v1=8 v2=8 v3=10 v4=-2 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     8|     8|    10|    -2|
+P2  |     7|     7|     9|    -3|
+P3  |    10|    10|    12|     0|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |     0|     5|     0|     2|
+P2  |     5|     0|     0|     3|
+P3  |     1|     0|     2|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|
+----+------+------+------+------+
+P1  |    90|     0|    30|     0|
+P2  |     0|    50|    30|     0|
+P3  |     0|    20|     0|    80|
+Cout total optimal : 1840

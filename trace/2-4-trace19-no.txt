@@ -1,0 +1,402 @@
+=== PROBLEME 19 - NORD-OUEST ===
+Matrice des couts :
+    |    C1|    C2|    C3|    C4|    C5|  Prov|
+----+------+------+------+------+------+------+
+P1  |    59|    60|    57|    28|    47|    71|
+P2  |    59|    39|    57|    40|    19|    86|
+P3  |    33|    41|    25|    45|    30|    82|
+P4  |    58|    20|    43|    14|    16|    56|
+P5  |    36|    35|    35|    35|    53|    86|
+----+------+------+------+------+------+------+
+Cmd |    79|    60|    64|    67|   111|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    71|     0|     0|     0|     0|
+P2  |     8|    60|    18|     0|     0|
+P3  |     0|     0|    46|    36|     0|
+P4  |     0|     0|     0|    31|    25|
+P5  |     0|     0|     0|     0|    86|
+Cout total : 16189
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=0 u3=-32 u4=-63 u5=-26 
+Clients (v)      : v1=59 v2=39 v3=57 v4=77 v5=79 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    39|    57|    77|    79|
+P2  |    59|    39|    57|    77|    79|
+P3  |    27|     7|    25|    45|    47|
+P4  |    -4|   -24|    -6|    14|    16|
+P5  |    33|    13|    31|    51|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|    21|     0|   -49|   -32|
+P2  |     0|     0|     0|   -37|   -60|
+P3  |     6|    34|     0|     0|   -17|
+P4  |    62|    44|    49|     0|     0|
+P5  |     3|    22|     4|   -16|     0|
+Arete ajoutee : (P2, C5), cout marginal -60
+
+Iteration 2
+Cycle detecte : P2 -> C5 -> P4 -> C4 -> P3 -> C3 -> P2
+Conditions sur les cases du cycle :
+  (P2, C5) [+delta] : 0 + delta >= 0
+  (P4, C5) [-delta] : 25 - delta >= 0  =>  delta <= 25
+  (P4, C4) [+delta] : 31 + delta >= 0
+  (P3, C4) [-delta] : 36 - delta >= 0  =>  delta <= 36
+  (P3, C3) [+delta] : 46 + delta >= 0
+  (P2, C3) [-delta] : 18 - delta >= 0  =>  delta <= 18
+Delta = 18
+Arete supprimee : (P2, C3)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    71|     0|     0|     0|     0|
+P2  |     8|    60|     0|     0|    18|
+P3  |     0|     0|    64|    18|     0|
+P4  |     0|     0|     0|    49|     7|
+P5  |     0|     0|     0|     0|    86|
+Cout total : 15109
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=0 u3=28 u4=-3 u5=34 
+Clients (v)      : v1=59 v2=39 v3=-3 v4=17 v5=19 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    39|    -3|    17|    19|
+P2  |    59|    39|    -3|    17|    19|
+P3  |    87|    67|    25|    45|    47|
+P4  |    56|    36|    -6|    14|    16|
+P5  |    93|    73|    31|    51|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|    21|    60|    11|    28|
+P2  |     0|     0|    60|    23|     0|
+P3  |   -54|   -26|     0|     0|   -17|
+P4  |     2|   -16|    49|     0|     0|
+P5  |   -57|   -38|     4|   -16|     0|
+Arete ajoutee : (P5, C1), cout marginal -57
+
+Iteration 3
+Cycle detecte : C1 -> P5 -> C5 -> P2 -> C1
+Conditions sur les cases du cycle :
+  (P5, C1) [+delta] : 0 + delta >= 0
+  (P5, C5) [-delta] : 86 - delta >= 0  =>  delta <= 86
+  (P2, C5) [+delta] : 18 + delta >= 0
+  (P2, C1) [-delta] : 8 - delta >= 0  =>  delta <= 8
+Delta = 8
+Arete supprimee : (P2, C1)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    71|     0|     0|     0|     0|
+P2  |     0|    60|     0|     0|    26|
+P3  |     0|     0|    64|    18|     0|
+P4  |     0|     0|     0|    49|     7|
+P5  |     8|     0|     0|     0|    78|
+Cout total : 14653
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-57 u3=-29 u4=-60 u5=-23 
+Clients (v)      : v1=59 v2=96 v3=54 v4=74 v5=76 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    96|    54|    74|    76|
+P2  |     2|    39|    -3|    17|    19|
+P3  |    30|    67|    25|    45|    47|
+P4  |    -1|    36|    -6|    14|    16|
+P5  |    36|    73|    31|    51|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|   -36|     3|   -46|   -29|
+P2  |    57|     0|    60|    23|     0|
+P3  |     3|   -26|     0|     0|   -17|
+P4  |    59|   -16|    49|     0|     0|
+P5  |     0|   -38|     4|   -16|     0|
+Arete ajoutee : (P1, C4), cout marginal -46
+
+Iteration 4
+Cycle detecte : P1 -> C4 -> P4 -> C5 -> P5 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C4) [+delta] : 0 + delta >= 0
+  (P4, C4) [-delta] : 49 - delta >= 0  =>  delta <= 49
+  (P4, C5) [+delta] : 7 + delta >= 0
+  (P5, C5) [-delta] : 78 - delta >= 0  =>  delta <= 78
+  (P5, C1) [+delta] : 8 + delta >= 0
+  (P1, C1) [-delta] : 71 - delta >= 0  =>  delta <= 71
+Delta = 49
+Arete supprimee : (P4, C4)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    22|     0|     0|    49|     0|
+P2  |     0|    60|     0|     0|    26|
+P3  |     0|     0|    64|    18|     0|
+P4  |     0|     0|     0|     0|    56|
+P5  |    57|     0|     0|     0|    29|
+Cout total : 12399
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-57 u3=17 u4=-60 u5=-23 
+Clients (v)      : v1=59 v2=96 v3=8 v4=28 v5=76 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    96|     8|    28|    76|
+P2  |     2|    39|   -49|   -29|    19|
+P3  |    76|   113|    25|    45|    93|
+P4  |    -1|    36|   -52|   -32|    16|
+P5  |    36|    73|   -15|     5|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|   -36|    49|     0|   -29|
+P2  |    57|     0|   106|    69|     0|
+P3  |   -43|   -72|     0|     0|   -63|
+P4  |    59|   -16|    95|    46|     0|
+P5  |     0|   -38|    50|    30|     0|
+Arete ajoutee : (P3, C2), cout marginal -72
+
+Iteration 5
+Cycle detecte : P1 -> C4 -> P3 -> C2 -> P2 -> C5 -> P5 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C4) [+delta] : 49 + delta >= 0
+  (P3, C4) [-delta] : 18 - delta >= 0  =>  delta <= 18
+  (P3, C2) [+delta] : 0 + delta >= 0
+  (P2, C2) [-delta] : 60 - delta >= 0  =>  delta <= 60
+  (P2, C5) [+delta] : 26 + delta >= 0
+  (P5, C5) [-delta] : 29 - delta >= 0  =>  delta <= 29
+  (P5, C1) [+delta] : 57 + delta >= 0
+  (P1, C1) [-delta] : 22 - delta >= 0  =>  delta <= 22
+Delta = 18
+Arete supprimee : (P3, C4)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     4|     0|     0|    67|     0|
+P2  |     0|    42|     0|     0|    44|
+P3  |     0|    18|    64|     0|     0|
+P4  |     0|     0|     0|     0|    56|
+P5  |    75|     0|     0|     0|    11|
+Cout total : 11103
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-57 u3=-55 u4=-60 u5=-23 
+Clients (v)      : v1=59 v2=96 v3=80 v4=28 v5=76 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    96|    80|    28|    76|
+P2  |     2|    39|    23|   -29|    19|
+P3  |     4|    41|    25|   -27|    21|
+P4  |    -1|    36|    20|   -32|    16|
+P5  |    36|    73|    57|     5|    53|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|   -36|   -23|     0|   -29|
+P2  |    57|     0|    34|    69|     0|
+P3  |    29|     0|     0|    72|     9|
+P4  |    59|   -16|    23|    46|     0|
+P5  |     0|   -38|   -22|    30|     0|
+Arete ajoutee : (P5, C2), cout marginal -38
+
+Iteration 6
+Cycle detecte : P5 -> C5 -> P2 -> C2 -> P5
+Conditions sur les cases du cycle :
+  (P5, C5) [-delta] : 11 - delta >= 0  =>  delta <= 11
+  (P2, C5) [+delta] : 44 + delta >= 0
+  (P2, C2) [-delta] : 42 - delta >= 0  =>  delta <= 42
+  (P5, C2) [+delta] : 0 + delta >= 0
+Delta = 11
+Arete supprimee : (P5, C5)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     4|     0|     0|    67|     0|
+P2  |     0|    31|     0|     0|    55|
+P3  |     0|    18|    64|     0|     0|
+P4  |     0|     0|     0|     0|    56|
+P5  |    75|    11|     0|     0|     0|
+Cout total : 10685
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-19 u3=-17 u4=-22 u5=-23 
+Clients (v)      : v1=59 v2=58 v3=42 v4=28 v5=38 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    58|    42|    28|    38|
+P2  |    40|    39|    23|     9|    19|
+P3  |    42|    41|    25|    11|    21|
+P4  |    37|    36|    20|     6|    16|
+P5  |    36|    35|    19|     5|    15|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|     2|    15|     0|     9|
+P2  |    19|     0|    34|    31|     0|
+P3  |    -9|     0|     0|    34|     9|
+P4  |    21|   -16|    23|     8|     0|
+P5  |     0|     0|    16|    30|    38|
+Arete ajoutee : (P4, C2), cout marginal -16
+
+Iteration 7
+Cycle detecte : C2 -> P4 -> C5 -> P2 -> C2
+Conditions sur les cases du cycle :
+  (P4, C2) [+delta] : 0 + delta >= 0
+  (P4, C5) [-delta] : 56 - delta >= 0  =>  delta <= 56
+  (P2, C5) [+delta] : 55 + delta >= 0
+  (P2, C2) [-delta] : 31 - delta >= 0  =>  delta <= 31
+Delta = 31
+Arete supprimee : (P2, C2)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     4|     0|     0|    67|     0|
+P2  |     0|     0|     0|     0|    86|
+P3  |     0|    18|    64|     0|     0|
+P4  |     0|    31|     0|     0|    25|
+P5  |    75|    11|     0|     0|     0|
+Cout total : 10189
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-35 u3=-17 u4=-38 u5=-23 
+Clients (v)      : v1=59 v2=58 v3=42 v4=28 v5=54 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    58|    42|    28|    54|
+P2  |    24|    23|     7|    -7|    19|
+P3  |    42|    41|    25|    11|    37|
+P4  |    21|    20|     4|   -10|    16|
+P5  |    36|    35|    19|     5|    31|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|     2|    15|     0|    -7|
+P2  |    35|    16|    50|    47|     0|
+P3  |    -9|     0|     0|    34|    -7|
+P4  |    37|     0|    39|    24|     0|
+P5  |     0|     0|    16|    30|    22|
+Arete ajoutee : (P3, C1), cout marginal -9
+
+Iteration 8
+Cycle detecte : C1 -> P5 -> C2 -> P3 -> C1
+Conditions sur les cases du cycle :
+  (P5, C1) [-delta] : 75 - delta >= 0  =>  delta <= 75
+  (P5, C2) [+delta] : 11 + delta >= 0
+  (P3, C2) [-delta] : 18 - delta >= 0  =>  delta <= 18
+  (P3, C1) [+delta] : 0 + delta >= 0
+Delta = 18
+Arete supprimee : (P3, C2)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     4|     0|     0|    67|     0|
+P2  |     0|     0|     0|     0|    86|
+P3  |    18|     0|    64|     0|     0|
+P4  |     0|    31|     0|     0|    25|
+P5  |    57|    29|     0|     0|     0|
+Cout total : 10027
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-35 u3=-26 u4=-38 u5=-23 
+Clients (v)      : v1=59 v2=58 v3=51 v4=28 v5=54 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    59|    58|    51|    28|    54|
+P2  |    24|    23|    16|    -7|    19|
+P3  |    33|    32|    25|     2|    28|
+P4  |    21|    20|    13|   -10|    16|
+P5  |    36|    35|    28|     5|    31|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|     2|     6|     0|    -7|
+P2  |    35|    16|    41|    47|     0|
+P3  |     0|     9|     0|    43|     2|
+P4  |    37|     0|    30|    24|     0|
+P5  |     0|     0|     7|    30|    22|
+Arete ajoutee : (P1, C5), cout marginal -7
+
+Iteration 9
+Cycle detecte : P1 -> C5 -> P4 -> C2 -> P5 -> C1 -> P1
+Conditions sur les cases du cycle :
+  (P1, C5) [+delta] : 0 + delta >= 0
+  (P4, C5) [-delta] : 25 - delta >= 0  =>  delta <= 25
+  (P4, C2) [+delta] : 31 + delta >= 0
+  (P5, C2) [-delta] : 29 - delta >= 0  =>  delta <= 29
+  (P5, C1) [+delta] : 57 + delta >= 0
+  (P1, C1) [-delta] : 4 - delta >= 0  =>  delta <= 4
+Delta = 4
+Arete supprimee : (P1, C1)
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|     0|     0|    67|     4|
+P2  |     0|     0|     0|     0|    86|
+P3  |    18|     0|    64|     0|     0|
+P4  |     0|    35|     0|     0|    21|
+P5  |    61|    25|     0|     0|     0|
+Cout total : 9999
+Proposition degeneree : non (9 aretes, 9 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-28 u3=-19 u4=-31 u5=-16 
+Clients (v)      : v1=52 v2=51 v3=44 v4=28 v5=47 
+Table des couts potentiels :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |    52|    51|    44|    28|    47|
+P2  |    24|    23|    16|     0|    19|
+P3  |    33|    32|    25|     9|    28|
+P4  |    21|    20|    13|    -3|    16|
+P5  |    36|    35|    28|    12|    31|
+
+Table des couts marginaux :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     7|     9|    13|     0|     0|
+P2  |    35|    16|    41|    40|     0|
+P3  |     0|     9|     0|    36|     2|
+P4  |    37|     0|    30|    17|     0|
+P5  |     0|     0|     7|    23|    22|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|    C3|    C4|    C5|
+----+------+------+------+------+------+
+P1  |     0|     0|     0|    67|     4|
+P2  |     0|     0|     0|     0|    86|
+P3  |    18|     0|    64|     0|     0|
+P4  |     0|    35|     0|     0|    21|
+P5  |    61|    25|     0|     0|     0|
+Cout total optimal : 9999

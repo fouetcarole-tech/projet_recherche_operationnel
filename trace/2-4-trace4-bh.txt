@@ -1,0 +1,87 @@
+=== PROBLEME 4 - BALAS-HAMMER ===
+Matrice des couts :
+    |    C1|    C2|  Prov|
+----+------+------+------+
+P1  |    30|     1|   600|
+P2  |     1|    30|   500|
+----+------+------+------+
+Cmd |   100|  1000|
+
+=== Proposition initiale : Balas-Hammer ===
+
+--- Etape 1 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |    30|     1|   600|    29|
+P2  |     1|    30|   500|    29|
+----+------+------+------+------+
+Cmd |   100|  1000|
+Pen |    29|    29|
+Penalite maximale = 29 : ligne P1  ligne P2  colonne C1  colonne C2  
+Arete choisie : (P1, C2), cout 1, quantite 600
+Ligne P1 saturee
+
+--- Etape 2 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |     x|     x|     0|     -|
+P2  |     1|    30|   500|    29|
+----+------+------+------+------+
+Cmd |   100|   400|
+Pen |     1|    30|
+Penalite maximale = 30 : colonne C2  
+Arete choisie : (P2, C2), cout 30, quantite 400
+Colonne C2 saturee
+
+--- Etape 3 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |     x|     x|     0|     -|
+P2  |     1|     x|   100|     1|
+----+------+------+------+------+
+Cmd |   100|     0|
+Pen |     1|     -|
+Penalite maximale = 1 : ligne P2  colonne C1  
+Arete choisie : (P2, C1), cout 1, quantite 100
+Ligne P2 saturee
+Colonne C1 saturee
+
+Proposition initiale Balas-Hammer obtenue :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   600|
+P2  |   100|   400|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   600|
+P2  |   100|   400|
+Cout total : 12700
+Proposition degeneree : non (3 aretes, 3 attendues)
+Test de connexite : la proposition est connexe (1 seul sous-graphe).
+Potentiels :
+Fournisseurs (u) : u1=0 u2=29 
+Clients (v)      : v1=-28 v2=1 
+Table des couts potentiels :
+    |    C1|    C2|
+----+------+------+
+P1  |   -28|     1|
+P2  |     1|    30|
+
+Table des couts marginaux :
+    |    C1|    C2|
+----+------+------+
+P1  |    58|     0|
+P2  |     0|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   600|
+P2  |   100|   400|
+Cout total optimal : 12700

@@ -1,0 +1,132 @@
+=== PROBLEME 7 - BALAS-HAMMER ===
+Matrice des couts :
+    |    C1|    C2|  Prov|
+----+------+------+------+
+P1  |    50|    20|   100|
+P2  |    10|    50|   200|
+P3  |    50|    40|   100|
+P4  |    45|    35|   200|
+----+------+------+------+
+Cmd |   300|   300|
+
+=== Proposition initiale : Balas-Hammer ===
+
+--- Etape 1 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |    50|    20|   100|    30|
+P2  |    10|    50|   200|    40|
+P3  |    50|    40|   100|    10|
+P4  |    45|    35|   200|    10|
+----+------+------+------+------+
+Cmd |   300|   300|
+Pen |    35|    15|
+Penalite maximale = 40 : ligne P2  
+Arete choisie : (P2, C1), cout 10, quantite 200
+Ligne P2 saturee
+
+--- Etape 2 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |    50|    20|   100|    30|
+P2  |     x|     x|     0|     -|
+P3  |    50|    40|   100|    10|
+P4  |    45|    35|   200|    10|
+----+------+------+------+------+
+Cmd |   100|   300|
+Pen |     5|    15|
+Penalite maximale = 30 : ligne P1  
+Arete choisie : (P1, C2), cout 20, quantite 100
+Ligne P1 saturee
+
+--- Etape 3 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |     x|     x|     0|     -|
+P2  |     x|     x|     0|     -|
+P3  |    50|    40|   100|    10|
+P4  |    45|    35|   200|    10|
+----+------+------+------+------+
+Cmd |   100|   200|
+Pen |     5|     5|
+Penalite maximale = 10 : ligne P3  ligne P4  
+Arete choisie : (P4, C2), cout 35, quantite 200
+Ligne P4 saturee
+Colonne C2 saturee
+
+--- Etape 4 ---
+    |    C1|    C2|  Prov|   Pen|
+----+------+------+------+------+
+P1  |     x|     x|     0|     -|
+P2  |     x|     x|     0|     -|
+P3  |    50|     x|   100|    50|
+P4  |     x|     x|     0|     -|
+----+------+------+------+------+
+Cmd |   100|     0|
+Pen |    50|     -|
+Penalite maximale = 50 : ligne P3  colonne C1  
+Arete choisie : (P3, C1), cout 50, quantite 100
+Ligne P3 saturee
+Colonne C1 saturee
+
+Proposition initiale Balas-Hammer obtenue :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   100|
+P2  |   200|     0|
+P3  |   100|     0|
+P4  |     0|   200|
+
+Iteration 1
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   100|
+P2  |   200|     0|
+P3  |   100|     0|
+P4  |     0|   200|
+Cout total : 16000
+Proposition degeneree : oui (4 aretes, 5 attendues)
+Test de connexite : la proposition n'est pas connexe (2 sous-graphes connexes).
+  Sous-graphe 1 : sommets {P1, P4, C2}  aretes {(P1,C2), (P4,C2)}
+  Sous-graphe 2 : sommets {P2, P3, C1}  aretes {(P2,C1), (P3,C1)}
+Aretes ajoutees a la base (quantite 0, par couts croissants) :
+  (P3,C2) cout = 40
+Proposition apres ajout (0* = arete de base a quantite nulle) :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   100|
+P2  |   200|     0|
+P3  |   100|    0*|
+P4  |     0|   200|
+Potentiels :
+Fournisseurs (u) : u1=0 u2=-20 u3=20 u4=15 
+Clients (v)      : v1=30 v2=20 
+Table des couts potentiels :
+    |    C1|    C2|
+----+------+------+
+P1  |    30|    20|
+P2  |    10|     0|
+P3  |    50|    40|
+P4  |    45|    35|
+
+Table des couts marginaux :
+    |    C1|    C2|
+----+------+------+
+P1  |    20|     0|
+P2  |     0|    50|
+P3  |     0|     0|
+P4  |     0|     0|
+Aucun cout marginal negatif : solution optimale
+
+Proposition optimale :
+Proposition de transport :
+    |    C1|    C2|
+----+------+------+
+P1  |     0|   100|
+P2  |   200|     0|
+P3  |   100|    0*|
+P4  |     0|   200|
+Cout total optimal : 16000
