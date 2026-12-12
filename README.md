@@ -3,7 +3,7 @@
 **Établissement :** Efrei Paris (semestre d'automne, année 26/27, S5)  
 **Langage :** C  
 **Équipe :** Carole, Jérôme, Lila, Rahma, Rayan et Skander  
-**Rendu :** samedi 12 décembre, 23h59, sur Moodle (dossier `2-4`)
+**Rendu :** samedi 12 décembre, 23h59, sur Moodle
 
 ## 📋 1. Présentation
 
