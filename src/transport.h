@@ -11,6 +11,15 @@
 // Constante pour representer l'infini lors de la recherche de minimums
 #define INFINI INT_MAX
 
+// Fichiers speciaux : la console et la "poubelle" (differents sous Windows et Linux)
+#ifdef _WIN32
+#define FICHIER_CONSOLE "CON"
+#define FICHIER_VIDE "NUL"
+#else
+#define FICHIER_CONSOLE "/dev/tty"
+#define FICHIER_VIDE "/dev/null"
+#endif
+
 // Represente une case (arete) du tableau de transport
 typedef struct {
     int i; // Indice du fournisseur (0 a n-1)

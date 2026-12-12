@@ -1149,12 +1149,23 @@ void nord_ouest(ProblemeTransport* pb) {
   }
 }
 
-// Temps CPU du programme en secondes (precis a la nanoseconde)
+// Chronometre precis en secondes (fonction differente sous Windows et Linux)
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+static double temps_cpu(void) {
+  LARGE_INTEGER f, t;
+  QueryPerformanceFrequency(&f);
+  QueryPerformanceCounter(&t);
+  return (double)t.QuadPart / f.QuadPart;
+}
+#else
 static double temps_cpu(void) {
   struct timespec ts;
   clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &ts);
   return ts.tv_sec + ts.tv_nsec * 1e-9;
 }
+#endif
 
 // Pour chaque tirage, sur le meme probleme : theta_NO, t_NO, theta_BH, t_BH.
 static void mesurer_taille(int n, int nb_tirages, FILE* csv) {
@@ -1200,10 +1211,10 @@ void lancer_etude_complexite(void) {
   }
 
   // Pendant les mesures : on coupe les affichages de Balas-Hammer (interrupteur)
-  // et on envoie les petits affichages restants (cycles) dans /dev/null.
+  // et on jette les petits affichages restants (cycles).
   affichage_bh = false;
   fflush(stdout);
-  freopen("/dev/null", "w", stdout);
+  freopen(FICHIER_VIDE, "w", stdout);
   if (n_choisi > 0) {
     mesurer_taille(n_choisi, nb_tirages, csv);
   } else {
@@ -1211,7 +1222,7 @@ void lancer_etude_complexite(void) {
       mesurer_taille(tailles[s], nb_tirages, csv);
     }
   }
-  freopen("/dev/tty", "w", stdout);
+  freopen(FICHIER_CONSOLE, "w", stdout);
   affichage_bh = true;
 
   fclose(csv);

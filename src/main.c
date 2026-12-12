@@ -1,4 +1,3 @@
-
 // PARTIE 1 : Carole - Interface console et generation automatique des traces
 
 #include <stdio.h>
@@ -16,9 +15,9 @@ int main(void){
   while (continuer){
     printf("---------------------------------------------\n");
     printf("Menu :\n");
-    printf("  1. Résoudre un problème (1 à 24)\n");
-    printf("  2. Générer automatiquement les 48 traces\n");
-    printf("  3. Lancer l'étude de compléxité\n");
+    printf("  1. Resoudre un probleme (1 a 24)\n");
+    printf("  2. Generer automatiquement les 48 traces\n");
+    printf("  3. Lancer l'etude de complexite\n");
     printf("  0. Quitter\n");
     printf("---------------------------------------------\n");
     printf("Votre choix :");
@@ -30,10 +29,10 @@ int main(void){
       printf("---------------------------------------------\n");
       int numeroProbleme = 0;
       int algorithme = 0;
-      printf("Rentrer le numéro du problème (1 à 24) :");
+      printf("Rentrer le numero du probleme (1 a 24) :");
       scanf(" %d",&numeroProbleme);
       char chemin[100];
-      snprintf(chemin,sizeof(chemin),"../problème/probl_me_%d.txt",numeroProbleme);
+      snprintf(chemin,sizeof(chemin),"../probleme/probl_me_%d.txt",numeroProbleme);
       ProblemeTransport* pb = lire_probleme(chemin);
       if (pb == NULL) {
         continue;
@@ -62,7 +61,7 @@ int main(void){
       for (int k = 1; k <= 24; k++) {
         char chemin_prob[100];
         char chemin_trace[100];
-        snprintf(chemin_prob, sizeof(chemin_prob), "../problème/probl_me_%d.txt", k);
+        snprintf(chemin_prob, sizeof(chemin_prob), "../probleme/probl_me_%d.txt", k);
 
         // 1. Trace Nord-Ouest 
 
@@ -98,8 +97,8 @@ int main(void){
         }
       }
 
-      // Restauration de l'affichage dans le terminal Linux
-      freopen("/dev/tty", "w", stdout);
+      // Retour de l'affichage dans le terminal
+      freopen(FICHIER_CONSOLE, "w", stdout);
       printf("Termine ! Les 48 traces ont ete generees.\n");
     } else if (rep == 3) {
       // Etude de complexite (Partie 6 - Skander)
