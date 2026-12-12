@@ -956,28 +956,111 @@ void afficher_tables_couts(const ProblemeTransport* pb) {
 }
 
 
-// >>> je dois faire moi calculer_potentiels
-
+// Resout u[i] + v[j] = A[i][j] sur les cases de la base, avec u1 = 0.
+// Parcours en largeur de l'arbre : sommets 0..n-1 = P, n..n+m-1 = C.
 void calculer_potentiels(ProblemeTransport* pb) {
-    (void)pb;
-    printf("calculer_potentiels : non coder\n");
+    int n = pb->n, m = pb->m;
+    bool* connu = calloc(n + m, sizeof(bool));
+    int* file = malloc(sizeof(int) * (n + m));
+    int debut = 0, fin = 0;
+
+    pb->u[0] = 0;
+    connu[0] = true;
+    file[fin++] = 0;
+
+    while (debut < fin) {
+        int s = file[debut++];
+        if (s < n) {
+            // u[s] connu : on en deduit les v[j]
+            for (int j = 0; j < m; j++) {
+                if (pb->en_base[s][j] && !connu[n + j]) {
+                    pb->v[j] = pb->A[s][j] - pb->u[s];
+                    connu[n + j] = true;
+                    file[fin++] = n + j;
+                }
+            }
+        } else {
+            // v[j] connu : on en deduit les u[i]
+            int j = s - n;
+            for (int i = 0; i < n; i++) {
+                if (pb->en_base[i][j] && !connu[i]) {
+                    pb->u[i] = pb->A[i][j] - pb->v[j];
+                    connu[i] = true;
+                    file[fin++] = i;
+                }
+            }
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            pb->couts_potentiels[i][j] = pb->u[i] + pb->v[j];
+            pb->couts_marginaux[i][j] = pb->A[i][j] - pb->couts_potentiels[i][j];
+        }
+    }
+    free(connu);
+    free(file);
 }
 
-
-// >>> Je dois faire ça aussi ptn : trouver_arete_ameliorante
-
+// Case hors base avec le cout marginal le plus negatif.
+// Retourne false s'il n'y en a pas (solution optimale).
 bool trouver_arete_ameliorante(const ProblemeTransport* pb, int* best_i, int* best_j) {
-    (void)pb; (void)best_i; (void)best_j;
-    printf("trouver_arete_ameliorante : non coder\n");
-    return false;
+    int min = 0;
+    *best_i = -1;
+    *best_j = -1;
+    for (int i = 0; i < pb->n; i++) {
+        for (int j = 0; j < pb->m; j++) {
+            if (!pb->en_base[i][j] && pb->couts_marginaux[i][j] < min) {
+                min = pb->couts_marginaux[i][j];
+                *best_i = i;
+                *best_j = j;
+            }
+        }
+    }
+    return *best_i != -1;
 }
 
-
-// >>> Et ça aussi mMoi arche_pied (boucle principale)
-
+// On repete jusqu'a ce qu'il n'y ait plus de cout marginal negatif.
 void marche_pied(ProblemeTransport* pb, bool afficher_details) {
-    (void)pb; (void)afficher_details;
-    printf("marche_pied : non coder\n");
+    Arete* cycle = malloc(sizeof(Arete) * (pb->n + pb->m));
+    int taille, bi, bj;
+
+    // limite de securite pour ne jamais boucler a l'infini
+    for (int iteration = 1; iteration <= 100000; iteration++) {
+        if (afficher_details) {
+            printf("\nIteration %d\n", iteration);
+        }
+
+        // 1. on casse les cycles (Jerome)
+        while (detecter_cycle_bfs(pb, cycle, &taille)) {
+            maximiser_sur_cycle(pb, cycle, taille);
+        }
+
+        // 2. on rend la base connexe si besoin (Lila)
+        traiter_connexite(pb, NULL, afficher_details);
+
+        // 3. potentiels et couts marginaux
+        calculer_potentiels(pb);
+        if (afficher_details) {
+            afficher_proposition(pb);
+            printf("Cout total : %lld\n", calculer_cout_total(pb));
+            afficher_potentiels(pb);
+            afficher_tables_couts(pb);
+        }
+
+        // 4. arete ameliorante ou fin
+        if (!trouver_arete_ameliorante(pb, &bi, &bj)) {
+            if (afficher_details) {
+                printf("Aucun cout marginal negatif : solution optimale\n");
+            }
+            break;
+        }
+        if (afficher_details) {
+            printf("Arete ajoutee : (P%d, C%d), cout marginal %d\n", bi + 1, bj + 1, pb->couts_marginaux[bi][bj]);
+        }
+        pb->en_base[bi][bj] = true;
+    }
+    free(cycle);
 }
 
 
